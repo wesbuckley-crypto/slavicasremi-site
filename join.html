@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a table · Slavica's Remi</title>
+<meta name="description" content="You're invited to a game of Slavica's Remi.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <div class="hero">
+    <a class="wordmark" href="/" aria-label="Slavica's Remi">
+      <span class="wm-top" id="wmtop">Slavica’s</span>
+      <span class="wm-main">Remi</span>
+      <span class="wm-suits" aria-hidden="true"><span class="n">♠&#xFE0E;</span><span class="r">♥&#xFE0E;</span><span class="g">★</span><span class="r">♦&#xFE0E;</span><span class="n">♣&#xFE0E;</span></span>
+    </a>
+    <h1 id="title">You’re invited to a table</h1>
+    <div class="code" id="code" aria-live="polite">····</div>
+    <div class="panel" style="text-align:left;margin:0">
+      <ol id="steps">
+        <li>Open Slavica’s Remi on your phone.</li>
+        <li>On the home screen, tap <b>Join</b> next to this table, or enter the code above.</li>
+      </ol>
+      <p style="margin:10px 0 0"><button class="btn" id="copy" type="button">Copy the code</button> <span id="copied" class="muted" role="status"></span></p>
+    </div>
+    <p class="muted" id="noapp">Don’t have the game yet? It’s coming soon to the App Store and Google Play.</p>
+  </div>
+</main>
+<footer><a href="/">Home</a><a href="/privacy">Privacy policy</a><a href="mailto:support@vanjabuckley.com">support@vanjabuckley.com</a><span>© 2026 Vanja Buckley LLC</span></footer>
+<script>
+(function(){
+  // the table code comes from /join/ABCD (via 404.html) or /join?code=ABCD
+  var m=location.pathname.match(/\/join\/([A-Za-z]{4})\/?$/), q=new URLSearchParams(location.search).get('code');
+  var code=((m&&m[1])||q||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+  if(code) document.getElementById('code').textContent=code;
+  else { document.getElementById('code').textContent='—'; }
+  // Bosnian / Serbian / Croatian phones see the page in their language
+  var L=(navigator.language||'en').slice(0,2).toLowerCase();
+  var T={
+    bs:{top:'Slavicin',title:'Pozvan si za sto',s1:'Otvori Slavicin Remi na telefonu.',s2:'Na početnom ekranu dodirni <b>Pridruži se</b> pored ovog stola ili upiši kod iznad.',copy:'Kopiraj kod',done:'Kopirano',noapp:'Još nemaš igru? Uskoro na App Storeu i Google Playu.'},
+    sr:{top:'Slavicin',title:'Pozvan si za sto',s1:'Otvori Slavicin Remi na telefonu.',s2:'Na početnom ekranu dodirni <b>Pridruži se</b> pored ovog stola ili upiši kod iznad.',copy:'Kopiraj kod',done:'Kopirano',noapp:'Još nemaš igru? Uskoro na App Storeu i Google Playu.'},
+    hr:{top:'Slavicin',title:'Pozvan si za stol',s1:'Otvori Slavicin Remi na mobitelu.',s2:'Na početnom zaslonu dodirni <b>Pridruži se</b> pored ovog stola ili upiši kod iznad.',copy:'Kopiraj kod',done:'Kopirano',noapp:'Još nemaš igru? Uskoro na App Storeu i Google Playu.'}
+  }[L==='sh'?'bs':L];
+  if(T){ document.documentElement.lang=L;
+    document.getElementById('wmtop').textContent=T.top; document.getElementById('title').textContent=T.title;
+    var li=document.querySelectorAll('#steps li'); li[0].textContent=T.s1; li[1].innerHTML=T.s2;
+    document.getElementById('copy').textContent=T.copy; document.getElementById('noapp').textContent=T.noapp; }
+  document.getElementById('copy').addEventListener('click',function(){
+    if(!code) return;
+    var done=function(){ document.getElementById('copied').textContent=T?T.done:'Copied'; };
+    if(navigator.clipboard) navigator.clipboard.writeText(code).then(done,function(){}); });
+})();
+</script>
+</body>
+</html>

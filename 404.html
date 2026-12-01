@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slavica's Remi</title>
+<link rel="stylesheet" href="/style.css">
+<script>
+  // invite links look like slavicasremi.com/join/ABCD: send them to the join page with the code
+  var m=location.pathname.match(/^\/join\/([A-Za-z]{4})\/?$/);
+  if(m) location.replace('/join?code='+m[1].toUpperCase());
+</script>
+</head>
+<body>
+<main style="text-align:center">
+  <h1>Page not found</h1>
+  <p><a href="/">Go to Slavica’s Remi</a></p>
+</main>
+</body>
+</html>
