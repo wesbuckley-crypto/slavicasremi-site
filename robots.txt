@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /join
 Sitemap: https://slavicasremi.com/sitemap.xml
